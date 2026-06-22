@@ -1,0 +1,36 @@
+# IE2102 - Network Programming Assignment
+# Makefile for server_3148.c
+# Registration: IT24103148
+# Hostname: surani
+# Build with: make -f Makefile_3148
+
+CC      = gcc
+CFLAGS  = -Wall -Wextra -O2
+TARGET  = server_3148
+SRC     = server_3148.c
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+	@echo "============================================"
+	@echo "  Build successful!"
+	@echo "  Binary : $(TARGET)"
+	@echo "  RegNo  : IT24103148"
+	@echo "  PORT   : 50148"
+	@echo "  SID    : 4103"
+	@echo "============================================"
+
+clean:
+	rm -f $(TARGET)
+	@echo "Cleaned build files."
+
+run: $(TARGET)
+	./$(TARGET)
+
+setup:
+	sudo mkdir -p /srv/ie2102/IT24103148/surani
+	sudo chmod 777 /srv/ie2102/IT24103148/surani
+	@echo "Data directory created."
+
+.PHONY: all clean run setup
